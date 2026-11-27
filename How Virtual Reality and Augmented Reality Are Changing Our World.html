@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Virtual Reality and Augmented Reality Are Changing Our World</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#050b1c;--panel:#0b1a36;--line:#1d3b66;--text:#dbe7f5;--mute:#8ea5c2;--cyan:#22d3ee;--violet:#8b5cf6;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;color:var(--text);font:400 18px/1.65 Barlow,system-ui,sans-serif;background:var(--bg) radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(700px 500px at 0% 40%,rgba(34,211,238,.12),transparent 60%) no-repeat}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;color:#fff}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.wrap p{max-width:68ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:#04202a;padding:10px 14px;border-radius:8px;z-index:20;font-weight:700}.skip:focus{left:12px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(5,11,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 12px;min-height:46px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current=true]{color:var(--cyan);border-bottom-color:var(--cyan)}
+.ico{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header{padding:64px 0 56px}
+header .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+header h1{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+header h1 span{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:1.15rem}
+.switch{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:999px;padding:5px;background:var(--panel);margin:8px 0 18px}
+.switch button{font:700 1.15rem "Chakra Petch",sans-serif;min-height:48px;padding:0 34px;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.switch button[aria-pressed=true].vr{background:var(--violet);color:#fff;box-shadow:0 0 24px rgba(139,92,246,.6)}
+.switch button[aria-pressed=true].ar{background:var(--cyan);color:#04202a;box-shadow:0 0 24px rgba(34,211,238,.5)}
+#answer{color:var(--text);min-height:6.5em}
+#answer b{color:#fff}
+.scene{position:relative;aspect-ratio:4/3;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,#0d1b3d,#070f26);overflow:hidden;box-shadow:0 0 60px rgba(139,92,246,.18)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.scene.is-ar #sv{opacity:0}.scene:not(.is-ar) #sa{opacity:0}
+section{padding:72px 0}
+.kick{color:var(--cyan);font:500 1rem "Chakra Petch",sans-serif}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:26px}
+.card{background:linear-gradient(180deg,var(--panel),#08142b);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:1.3rem;margin-top:14px}
+.card p,.card ul{margin:0;color:var(--text)}
+.card ul{padding-left:1.1em;margin-top:10px;color:var(--mute)}
+.card .ico{color:var(--cyan)}
+.vrc .ico{color:#a78bfa}
+.vrc{border-color:#3b2a7a}
+.arc{border-color:#0f5c6b}
+.src{font-size:.9rem;color:var(--mute);margin-top:22px}
+.stage{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(90deg,rgba(139,92,246,.14),transparent);border:1px solid var(--line);border-radius:22px;padding:30px}
+.stage .ico{width:84px;height:84px;color:#a78bfa}
+.bars{display:grid;gap:16px;margin:28px 0}
+.row{display:grid;grid-template-columns:minmax(150px,230px) 1fr 90px;gap:14px;align-items:center}
+.track{background:#0e2040;border-radius:999px;height:28px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan));width:0;transition:width 1s ease;box-shadow:0 0 18px rgba(34,211,238,.5)}
+.row b{font-family:"Chakra Petch",sans-serif;text-align:right;color:var(--cyan)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px;padding:0;list-style:none;margin:26px 0;counter-reset:s}
+.flow li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;counter-increment:s}
+.flow li::before{content:counter(s);display:block;width:34px;height:34px;line-height:34px;margin:0 auto 10px;border-radius:50%;background:var(--violet);font:700 1rem "Chakra Petch",sans-serif;color:#fff}
+.flow li:not(:last-child)::after{content:"›";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--cyan);font-size:1.8rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:22px}
+summary{cursor:pointer;font:700 1.15rem "Chakra Petch",sans-serif;min-height:32px}
+details p{margin:.7em 0 0}
+footer{border-top:1px solid var(--line);padding:44px 0 64px;color:var(--mute)}
+footer h2{font-size:1.5rem}footer li{margin-bottom:.5em}
+.end{margin-top:28px;padding:24px;border-radius:18px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(34,211,238,.2));color:#fff;font:700 1.3rem "Chakra Petch",sans-serif}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--cyan);background:var(--panel);color:var(--cyan);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}#top.show{opacity:1;pointer-events:auto}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.flow li:not(:last-child)::after{display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr 80px}.row .track{grid-column:1/-1;order:3}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill,.scene svg{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-vr" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="20" rx="8"/><circle cx="16" cy="24" r="4"/><circle cx="32" cy="24" r="4"/><path d="M21 28q3 2 6 0"/></symbol>
+<symbol id="i-ar" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M22 38h4M19 14l5-3 5 3v7l-5 3-5-3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><path d="M26 4L10 28h12l-2 16 18-26H26z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></symbol>
+<symbol id="i-devices" viewBox="0 0 48 48"><rect x="4" y="10" width="28" height="20" rx="3"/><rect x="30" y="18" width="14" height="22" rx="3"/><path d="M12 38h14"/></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="34" cy="18" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M30 29c7-1 13 3 13 11"/></symbol>
+<symbol id="i-med" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8"/><path d="M24 14v20M14 24h20"/></symbol>
+<symbol id="i-plane" viewBox="0 0 48 48"><path d="M44 8L6 22l12 6 6 12zM18 28l26-20"/></symbol>
+<symbol id="i-game" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="22" rx="11"/><path d="M14 20v10M9 25h10M32 22h.1M37 27h.1"/></symbol>
+<symbol id="i-news" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="4"/><path d="M13 17h14M13 24h22M13 31h22"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a><div id="prog" aria-hidden="true"></div>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#difference">VR vs AR</a><a href="#5g">5G</a><a href="#uses">VR in use</a><a href="#jeu">Gaming</a><a href="#marketing">Marketing</a><a href="#ia">AI in newsrooms</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header id="main"><div class="wrap">
+<div>
+<h1>How Virtual Reality and Augmented Reality Are <span>Changing Our World</span></h1>
+<p class="lead">VR creates a new world, while AR adds to ours. Pick one.</p>
+<div class="switch" role="group" aria-label="Choose VR or AR">
+<button class="vr" aria-pressed="true" data-k="vr">VR</button><button class="ar" aria-pressed="false" data-k="ar">AR</button>
+</div>
+<div id="answer" aria-live="polite"></div>
+</div>
+<div class="scene" id="scene" role="img" aria-label="Illustration of a VR headset and of an AR phone">
+<svg id="sv" viewBox="0 0 400 300" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<g stroke="#8b5cf6" stroke-opacity=".45" fill="none"><path d="M0 210h400M0 235h400M0 265h400M200 170L-40 300M200 170L40 300M200 170L120 300M200 170L200 300M200 170L280 300M200 170L360 300M200 170L440 300"/></g>
+<rect x="95" y="70" width="210" height="100" rx="38" fill="#120a35" stroke="url(#g1)" stroke-width="4"/>
+<circle cx="155" cy="120" r="26" fill="#0a0620" stroke="#a78bfa" stroke-width="3"/><circle cx="245" cy="120" r="26" fill="#0a0620" stroke="#22d3ee" stroke-width="3"/>
+<circle cx="155" cy="120" r="10" fill="#8b5cf6"/><circle cx="245" cy="120" r="10" fill="#22d3ee"/>
+<path d="M170 170q30 18 60 0" fill="none" stroke="#a78bfa" stroke-width="3"/>
+<text x="200" y="42" text-anchor="middle" fill="#a78bfa" font-family="Chakra Petch,sans-serif" font-size="26" font-weight="700">a computer-made environment</text>
+</svg>
+<svg id="sa" viewBox="0 0 400 300" aria-hidden="true">
+<g fill="none" stroke="#22d3ee" stroke-opacity=".35"><path d="M20 290V170h50v120M80 290V130h60v160M150 290V190h40v100M300 290V150h70v140"/></g>
+<rect x="135" y="30" width="130" height="240" rx="18" fill="#08162e" stroke="#22d3ee" stroke-width="4"/>
+<rect x="150" y="60" width="100" height="180" rx="8" fill="#0d2447"/>
+<g fill="#0b2a3a" stroke="#22d3ee"><rect x="160" y="75" width="60" height="30" rx="6"/><rect x="190" y="125" width="52" height="30" rx="6"/><rect x="158" y="175" width="60" height="30" rx="6"/></g>
+<g fill="#22d3ee"><circle cx="172" cy="90" r="5"/><circle cx="202" cy="140" r="5"/><circle cx="170" cy="190" r="5"/></g>
+<text x="200" y="22" text-anchor="middle" fill="#22d3ee" font-family="Chakra Petch,sans-serif" font-size="20" font-weight="700">digital objects in the real world</text>
+</svg>
+</div>
+</div></header>
+
+<section id="difference"><div class="wrap">
+<h2>VR vs AR</h2>
+<div class="grid">
+<div class="card vrc"><svg class="ico"><use href="#i-vr"/></svg><h3>VR (virtual reality)</h3><p>It places you in a completely computer-made environment.</p></div>
+<div class="card arc"><svg class="ico"><use href="#i-ar"/></svg><h3>AR (augmented reality)</h3><p>It adds digital objects or information to the real world.</p>
+<ul><li>Viewing your surroundings through a screen</li><li>Pokémon Go</li><li>Product visualization</li></ul></div>
+</div>
+<p class="src">Sources: HP (AR vs VR), Apple (augmented reality), educational video (AR and VR).</p>
+</div></section>
+
+<section id="5g"><div class="wrap">
+<h2>Mobile 5G: the AR game changer</h2>
+<p>5G supports smoother real-time AR gaming. In Pokémon Go, players get data quickly and see less delay, which makes the game more fun to play.</p>
+<div class="grid">
+<div class="card"><svg class="ico"><use href="#i-bolt"/></svg><h3>Faster connections</h3><p>Data arrives quickly.</p></div>
+<div class="card"><svg class="ico"><use href="#i-clock"/></svg><h3>Low delay</h3><p>There is less lag on screen.</p></div>
+<div class="card"><svg class="ico"><use href="#i-devices"/></svg><h3>Many devices</h3><p>Lots of connected devices at once.</p></div>
+</div>
+<p class="src">Source: Text 1, “Mobile 5G – The AR game changer”.</p>
+</div></section>
+
+<section id="uses"><div class="wrap">
+<h2>VR in use</h2>
+<div class="grid">
+<div class="card vrc"><svg class="ico"><use href="#i-users"/></svg><h3>Social VR</h3><p>With a headset, a shared virtual space and virtual objects, people share experiences, use desks in virtual offices and work together. It helps social connection and teamwork.</p></div>
+<div class="card vrc"><svg class="ico"><use href="#i-med"/></svg><h3>Medicine</h3><p>Students can experience many situations to learn and train in a safe, controlled virtual environment.</p></div>
+<div class="card vrc"><svg class="ico"><use href="#i-plane"/></svg><h3>Pilot training</h3><p>Pilots practise in a simulated environment and can experience dangerous situations without real risk.</p></div>
+</div>
+<p class="src">Sources: Text 2 “The social VR”; educational videos “VR for Medical” and Ramstein Air Force Base VR pilot training.</p>
+</div></section>
+
+<section id="jeu"><div class="wrap">
+<h2>The gaming industry</h2>
+<p>Estimated global revenue in 2021, in billions of dollars. Video games generated the most.</p>
+<div class="bars" id="bars">
+<div class="row"><span>Video games (mobile, console, PC)</span><div class="track"><div class="fill" data-v="182.7"></div></div><b>$182.7B</b></div>
+<div class="row"><span>Books (print and e-books)</span><div class="track"><div class="fill" data-v="120.1"></div></div><b>$120.1B</b></div>
+<div class="row"><span>Filmed entertainment</span><div class="track"><div class="fill" data-v="99.7"></div></div><b>$99.7B</b></div>
+<div class="row"><span>Music (physical, digital)</span><div class="track"><div class="fill" data-v="25.9"></div></div><b>$25.9B</b></div>
+</div>
+<p class="src">Sources: Statista, Newzoo, IFPI, Motion Picture Association.</p>
+<div class="grid">
+<div class="card"><svg class="ico"><use href="#i-game"/></svg><h3>Women in gaming</h3><p>Teacher resources are needed for factual details.</p></div>
+<div class="card"><svg class="ico"><use href="#i-users"/></svg><h3>Workers behind the screen</h3><p>Teacher resources are needed for details about women behind the screen.</p></div>
+</div>
+</div></section>
+
+<section id="marketing"><div class="wrap">
+<h2>Embedded marketing</h2>
+<p>Brands can partner with game developers, using geospatial data, branded content, product placement, in-game advertising and microtransactions.</p>
+<ol class="flow">
+<li>Brand partnership with game developers</li><li>In-game advertising or sponsorship</li><li>Product placement or branded content</li><li>Player purchase or microtransaction</li>
+</ol>
+<p class="src">Source: Text 3, “Embedded marketing strategies”, Digiday, December 2020.</p>
+</div></section>
+
+<section id="ia"><div class="wrap">
+<div class="stage"><svg class="ico"><use href="#i-news"/></svg><div>
+<h2>Generative AI in newsrooms</h2>
+<p>It helps journalists research documents and create or support articles, images and more. AI does not replace verification.</p>
+<p class="src" style="margin:0">Source: educational video “Generative AI in newsrooms” and Twige Mobile article.</p></div></div>
+<details><summary>Our methodology</summary>
+<p>We used AI to research the supplied resources, analyse the information, guide the 10 ways, illustrate the ideas and verify the content against the teacher’s original materials. Missing information is not invented.</p></details>
+<div class="end">VR creates a new world, while AR adds to our world. Both can change our future!</div>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>10 ways journalists can use AI tools in the newsroom (Kapemobils): <a href="https://www.kapemobils.com/10-ways-jurnalistics-are-ideally-in-the-newsroom/">kapemobils.com</a></li>
+<li>HP, “What is the difference between AR and VR?”: <a href="https://www.ugent.com/ug/entertainment/what-is-the-difference-between-a-und-uk">ugent.com</a></li>
+<li>Statista, “Virtual and augmented reality adoption forecast: 2020”: <a href="http://www.statista.com/Stat/234487/virtual-and-augmented-reality-adoption-forecast/">statista.com</a></li>
+<li>Educational videos and teacher-provided texts, tests and instructions; Digiday (December 2020). Full URLs are supplied by the teacher.</li>
+</ul>
+</div></footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+var info={
+vr:'<b>VR: a computer-made world.</b> A headset places you in a fully virtual environment, for medical training, pilot practice, gaming and working together.',
+ar:'<b>AR: digital objects in the real world.</b> A screen, such as a phone, adds information to what you see, as in Pokémon Go or product visualization.'};
+var a=document.getElementById('answer'),sc=document.getElementById('scene'),b=document.querySelectorAll('.switch button');
+function set(k){a.innerHTML=info[k];sc.classList.toggle('is-ar',k==='ar');b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)})}
+b.forEach(function(x,i){x.addEventListener('click',function(){set(x.dataset.k)});x.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(j){var n=b[(i+j+b.length)%b.length];n.focus();set(n.dataset.k)}})});
+set('vr');
+var fills=document.querySelectorAll('.fill'),max=182.7;
+function grow(){fills.forEach(function(f){f.style.width=(f.dataset.v/max*100)+'%'})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){grow();io.disconnect()}},{threshold:.3});io.observe(document.getElementById('bars'))}else{grow()}
+var bar=document.getElementById('prog'),top=document.getElementById('top');
+function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';top.classList.toggle('show',scrollY>600)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',function(){scrollTo({top:0})});
+var links=document.querySelectorAll('nav a'),map={};
+links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.removeAttribute('aria-current')});var l=map[e.target.id];if(l)l.setAttribute('aria-current','true')}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section[id],footer[id]').forEach(function(x){so.observe(x)})}
+})();
+</script>
+</body>
+</html>
